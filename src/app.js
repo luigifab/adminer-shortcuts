@@ -1,8 +1,8 @@
 /**
  * Created W/25/10/2017
- * Updated M/22/03/2022
+ * Updated S/21/11/2026
  *
- * Copyright 2017-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2017-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/adminer-shortcuts
  *
  * This program is free software, you can redistribute it or modify
@@ -137,7 +137,7 @@ var shortcuts = new (function () {
 			// cache ou affiche
 			if (!original || line.hasAttribute('id')) {
 				line.parentNode.parentNode.setAttribute('style', (show.indexOf(false) > -1) ? 'display:none;' : '');
-				// tables et vues (empèche la sélection des tables)
+				// tables et vues (empêche la sélection des tables)
 				tmp = line.parentNode.parentNode.querySelector('input');
 				if (tmp && line.hasAttribute('id')) {
 					if (show.indexOf(false) > -1)
@@ -169,14 +169,14 @@ var shortcuts = new (function () {
 				elem.removeAttribute('class');
 			elem = ev.target; // un li qui devient un li.foc
 			elem.setAttribute('class', 'foc');
-			// simule l'événement entrée sur le input de la recherche
+			// simule l'événement entrée sur l'input de la recherche
 			//ev.keyCode = 13; //ne fonctionne pas sur Chrome 29
 			fake = true;
 		}
 
 		if (fake || (ev.keyCode === 13)) { // entrée
 			if (elem) {
-				// remplace le contenu du input de la recherche
+				// remplace le contenu de l'input de la recherche
 				// par la valeur sélectionnée dans l'historique (elem = li.foc)
 				// avant de filtrer la liste des tables
 				elem.removeAttribute('class');
@@ -186,7 +186,7 @@ var shortcuts = new (function () {
 			}
 			else {
 				// recherche l'éventuel premier résultat
-				// par rapport au input de la recherche
+				// par rapport à l'input de la recherche
 				// et donc par rapport aux tables filtrées
 				if (elem = document.getElementById('tables').querySelector('li[style="display: block;"] a.select'))
 					console.log('shortcuts 13a/enter = select first result and update history');
@@ -196,7 +196,7 @@ var shortcuts = new (function () {
 					console.log('shortcuts 13c/enter = select first result and update history');
 
 				// mémorise la recherche, avec un maximum de 10 items
-				// puis clic sur le premier résultat pour faire un select sur la table
+				// puis clique sur le premier résultat pour faire un select sur la table
 				if (elem) {
 
 					if ((typeof data == 'string') && (data.length > 1)) {
